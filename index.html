@@ -1,83 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Def Con Group 919</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DEF CON Group 919 — The hacker community for RTP/RDU/Raleigh/Durham/Chapel Hill, NC">
+  <meta name="theme-color" content="#080c08">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <title>DEF CON Group 919 | RTP/RDU NC</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  </head>
-  <body style="background-color:lightgrey">
+    :root {
+      --bg:          #080c08;
+      --bg-surface:  #0d160d;
+      --bg-card:     #101a10;
+      --green:       #00ff41;
+      --green-dim:   #00cc33;
+      --green-glow:  rgba(0,255,65,0.12);
+      --cyan:        #00d4ff;
+      --red:         #ff3333;
+      --text:        #a8bfa8;
+      --text-bright: #e0ffe0;
+      --text-dim:    #3d5c3d;
+      --border:      #1a2e1a;
+      --border-g:    rgba(0,255,65,0.2);
+      --mono:        'Share Tech Mono', 'Courier New', monospace;
+      --display:     'Orbitron', 'Share Tech Mono', monospace;
+    }
 
-  <div class="navbar-dark text-white">
-    <div class="container">
-      <nav class="navbar px-0 navbar-expand-lg navbar-dark">
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-          <div class="navbar-nav text-white">
-            <a href="index.html" class="pl-md-0 p-3 text-light">Home</a>
-            <a href="#community" class="p-3 text-decoration-none text-light">Community</a>
-            <a href="#contact" class="p-3 text-decoration-none text-light">Contact Us</a>
-          </div>
-        </div>
-      </nav>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scanlines */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.025) 2px,
+        rgba(0,0,0,0.025) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(8,12,8,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+    }
+    .nav-brand em { color: var(--text-dim); font-style: normal; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--green);
+      border-color: var(--border-g);
+      background: var(--green-glow);
+    }
+    .nav-cta {
+      color: var(--green) !important;
+      border-color: var(--border-g) !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--green);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 80px 2rem 5rem;
+    }
+
+    #matrix-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.07;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before { content: '> '; color: var(--green); }
+
+    .hero-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      line-height: 1.02;
+      color: var(--text-bright);
+      margin-bottom: 0.1em;
+      position: relative;
+    }
+    .hero-title .accent {
+      color: var(--green);
+      display: block;
+    }
+
+    /* Glitch */
+    .glitch { position: relative; display: inline-block; }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    .glitch::before {
+      color: var(--cyan);
+      clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
+      animation: glitch-a 5s infinite;
+    }
+    .glitch::after {
+      color: var(--red);
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      animation: glitch-b 5s infinite;
+    }
+    @keyframes glitch-a {
+      0%,89%,100% { transform: translateX(0); opacity: 0; }
+      91%          { transform: translateX(-4px); opacity: 0.8; }
+      93%          { transform: translateX(4px);  opacity: 0.8; }
+      95%          { transform: translateX(-2px); opacity: 0.5; }
+    }
+    @keyframes glitch-b {
+      0%,87%,100% { transform: translateX(0); opacity: 0; }
+      89%          { transform: translateX(4px);  opacity: 0.8; }
+      92%          { transform: translateX(-4px); opacity: 0.8; }
+      94%          { transform: translateX(2px);  opacity: 0.5; }
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text);
+      max-width: 580px;
+      margin: 2rem 0 2.5rem;
+      line-height: 1.8;
+      min-height: 3em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--green);
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: var(--bg);
+      border-color: var(--green);
+      font-weight: bold;
+    }
+    .btn-primary:hover { background: transparent; color: var(--green); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--green);
+      border-color: var(--border-g);
+    }
+    .btn-secondary:hover { background: var(--green-glow); border-color: var(--green); }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-align: center;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--green), transparent);
+      margin: 0.5rem auto 0;
+      animation: drop 2s ease-in-out infinite;
+    }
+    @keyframes drop {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    /* ── SECTIONS ────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-header { margin-bottom: 2.5rem; }
+    .section-label {
+      display: inline-block;
+      color: var(--green);
+      font-size: 0.72rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section-label::before { content: '// '; }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--text-bright);
+      font-weight: 700;
+    }
+
+    /* Terminal card */
+    .terminal { background: var(--bg-card); border: 1px solid var(--border); }
+    .terminal-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .t-dots { display: flex; gap: 6px; }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+    .terminal-body { padding: 1.5rem; }
+    .terminal-body p { margin-bottom: 1rem; }
+    .terminal-body p:last-child { margin-bottom: 0; }
+
+    /* Link list */
+    .link-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .link-list li::before { content: '> '; color: var(--green-dim); }
+    .link-list a { color: var(--cyan); text-decoration: none; transition: color 0.2s; }
+    .link-list a:hover { color: var(--green); }
+    .tag {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    /* Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* About */
+    #about { background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .prompt::before { content: '$ '; color: var(--green); }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-family: var(--display);
+      font-size: 2rem;
+      color: var(--green);
+      font-weight: 700;
+      display: block;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* Partner */
+    .partner-highlight {
+      border-left: 3px solid var(--green);
+      padding-left: 1.25rem;
+    }
+    .partner-name {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact */
+    #contact { background: var(--bg-surface); border-top: 1px solid var(--border); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: var(--text-dim); line-height: 1.9; }
+    footer a { color: var(--text-dim); text-decoration: none; }
+    footer a:hover { color: var(--green); }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: rgba(8,12,8,0.97);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 0.5rem 0;
+        gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.8rem 1.5rem; border: none; border-bottom: 1px solid var(--border); }
+      .nav-toggle { display: flex; }
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-brand">DC<em>[</em>919<em>]</em></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.meetup.com/DefCon919/" target="_blank" rel="noopener noreferrer" class="nav-cta">Meetup ↗</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">RTP / RDU / Research Triangle, NC</p>
+    <h1 class="hero-title">
+      <span class="glitch" data-text="DEF CON">DEF CON</span>
+      <span class="accent">GROUP 919</span>
+    </h1>
+    <p class="hero-subtitle" id="hero-sub"><span class="cursor"></span></p>
+    <div class="hero-ctas">
+      <a href="https://www.meetup.com/DefCon919/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Join on Meetup</a>
+      <a href="https://discord.gg/FCdecbfMMD" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Discord Server</a>
     </div>
   </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
 
-
-<div class="bg-transparent mb-0 radius-0">
+<!-- ── ABOUT ── -->
+<section id="about">
   <div class="container">
-      <div class="row">
-        <div class="col-xl-6">
-          <h1 class="display-3">Def Con Group 919</h1>
-          <div class="lead mb-4 text-mono text-success">
-		  We are the DEF CON Group (DCG) for the RTP/RDU/Raleigh/Durham/Chapel Hill area of North Carolina.
-		  <br>If you are not in this area, please find a DCG (or start one!) closer to you by visting: <a href="https://defcongroups.org/dcpages.html">defcongroups.org/dcpages.html</a>
-      <p>
-		  <br>Current schedule for meetings can be found on Meetup.com <a href="https://www.meetup.com/DefCon919/">DEF CON 919</a>
-		  <br>The group is private and there are questions to join the group only to screen out people that think they're signing up for the Las Vegas conference. Which we are not.
-		  
+    <div class="section-header">
+      <span class="section-label">About</span>
+      <h2 class="section-title">Who We Are</h2>
+    </div>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="t-dots">
+          <span class="t-dot dot-r"></span>
+          <span class="t-dot dot-y"></span>
+          <span class="t-dot dot-g"></span>
+        </div>
+        <span class="terminal-title">dc919@rtp:~$ cat about.txt</span>
       </div>
-        </div>
-        <hr>
-        <h2 id="community">Community</h2>
-        <p>DCGs are not intended to compete with any other computer groups, rather to provide another gathering place for the discussion of technology and security topics.<br />
-        We also seek to provide some cohesion to the local hacker community by providing awareness of other groups.<br />
-        </p>
-        <h3>Local Groups</h3>
-        <a href="https://www.meetup.com/Oak-City-Locksport/" target="_blank" rel="noopener noreferrer">Oak City Locksport (OCL)</a> <a href="https://oakcitylocksport.com/" target="_blank" rel="noopener noreferrer"> Wiki</a><br />
-        <a href="http://www.nc2600.net/" target="_blank" rel="noopener noreferrer">RTP 2600</a><br />
-        <a href="https://www.meetup.com/RTP-Security-Beers/" target="_blank" rel="noopener noreferrer">RTP Security+Beers</a><br />
-        <a href="https://www.meetup.com/WiCyS-North-Carolina-Affiliate/" target="_blank" rel="noopener noreferrer">Women in CyberSecurity (WiCyS) North Carolina Affiliate</a><br />
-        <a href="https://engage.isaca.org/researchtrianglechapter/home" target="_blank" rel="noopener noreferrer">ISACA Research Triangle Chapter</a><br />
-        <a href="https://www.meetup.com/cloud-security-alliance-triangle-chapter/" target="_blank" rel="noopener noreferrer">Cloud Security Alliance Triangle Chapter</a><br />
-        <a href="https://raleigh.issa.org/" target="_blank" rel="noopener noreferrer">Raleigh ISSA</a><br />
-        <h3>Local Conferences</h3>
-        <a href="http://www.cackalackycon.org/" target="_blank" rel="noopener noreferrer">Cackalacky Con</a><br />
-        <a href="https://bsidesrdu.org/" target="_blank" rel="noopener noreferrer">BSides RDU</a><br />
-        <a href="https://raleigh.issa.org/event/triangle-infosecon/" target="_blank" rel="noopener noreferrer">Triangle InfoSeCon</a><br /></p>
-        <hr>
-        <h2 id="contact">Contact Us</h2>
-        <a href="https://discord.gg/FCdecbfMMD" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="" target="_blank" rel="noopener noreferrer"></a>
-        <a href="" target="_blank" rel="noopener noreferrer"></a>
-        </div>
-          <p class="text-darkgrey text-mono my-4"> 
-
-        </p>
-        </p>
-         
-        </div>
+      <div class="terminal-body">
+        <p>We are the <strong style="color:var(--green)">DEF CON Group (DCG)</strong> for the RTP/RDU/Raleigh/Durham/Chapel Hill area of North Carolina &mdash; a community of hackers, security researchers, and technology enthusiasts.</p>
+        <p>DCGs are not intended to compete with other computer groups, but to provide a gathering place for discussion of technology and security topics, and to provide cohesion to the local hacker community.</p>
+        <p class="prompt">Not local? Find a DCG near you at <a href="https://defcongroups.org/dcpages.html" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">defcongroups.org</a></p>
       </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-value">919</span>
+        <span class="stat-label">Area Code</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">RTP</span>
+        <span class="stat-label">Research Triangle</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">∞</span>
+        <span class="stat-label">Knowledge Shared</span>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-	
-</div>
-	
-  </body>
+<!-- ── COMMUNITY ── -->
+<section id="community">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Community</span>
+      <h2 class="section-title">Local Scene</h2>
+    </div>
+    <div class="card-grid">
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="t-dots">
+            <span class="t-dot dot-r"></span>
+            <span class="t-dot dot-y"></span>
+            <span class="t-dot dot-g"></span>
+          </div>
+          <span class="terminal-title">local_groups.txt</span>
+        </div>
+        <div class="terminal-body">
+          <ul class="link-list">
+            <li>
+              <a href="https://www.meetup.com/Oak-City-Locksport/" target="_blank" rel="noopener noreferrer">Oak City Locksport</a>
+              &nbsp;<a href="https://oakcitylocksport.com/" target="_blank" rel="noopener noreferrer" style="color:var(--text-dim);font-size:0.8rem">[wiki]</a>
+            </li>
+            <li><a href="http://www.nc2600.net/" target="_blank" rel="noopener noreferrer">RTP 2600</a></li>
+            <li><a href="https://www.meetup.com/RTP-Security-Beers/" target="_blank" rel="noopener noreferrer">RTP Security+Beers</a></li>
+            <li><a href="https://www.meetup.com/WiCyS-North-Carolina-Affiliate/" target="_blank" rel="noopener noreferrer">WiCyS North Carolina</a></li>
+            <li><a href="https://engage.isaca.org/researchtrianglechapter/home" target="_blank" rel="noopener noreferrer">ISACA Research Triangle</a></li>
+            <li><a href="https://www.meetup.com/cloud-security-alliance-triangle-chapter/" target="_blank" rel="noopener noreferrer">Cloud Security Alliance Triangle</a></li>
+            <li><a href="https://raleigh.issa.org/" target="_blank" rel="noopener noreferrer">Raleigh ISSA</a></li>
+            <li><a href="https://www.meetup.com/owasptriangle/" target="_blank" rel="noopener noreferrer">OWASP Triangle</a></li>
+            <li><a href="https://ntropy-unc.github.io/" target="_blank" rel="noopener noreferrer">Ntropy</a><span class="tag">UNC CTF Team</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="t-dots">
+            <span class="t-dot dot-r"></span>
+            <span class="t-dot dot-y"></span>
+            <span class="t-dot dot-g"></span>
+          </div>
+          <span class="terminal-title">conferences.txt</span>
+        </div>
+        <div class="terminal-body">
+          <ul class="link-list">
+            <li><a href="https://defcon.org/" target="_blank" rel="noopener noreferrer">DEF CON</a><span class="tag">Las Vegas</span></li>
+            <li><a href="http://www.cackalackycon.org/" target="_blank" rel="noopener noreferrer">Cackalacky Con</a><span class="tag">local</span></li>
+            <li><a href="https://bsidesrdu.org/" target="_blank" rel="noopener noreferrer">BSides RDU</a><span class="tag">local</span></li>
+            <li><a href="https://raleigh.issa.org/event/triangle-infosecon/" target="_blank" rel="noopener noreferrer">Triangle InfoSeCon</a><span class="tag">local</span></li>
+            <li><a href="https://www.dianainitiative.org/" target="_blank" rel="noopener noreferrer">The Diana Initiative</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Partners -->
+    <div style="margin-top:1.5rem">
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="t-dots">
+            <span class="t-dot dot-r"></span>
+            <span class="t-dot dot-y"></span>
+            <span class="t-dot dot-g"></span>
+          </div>
+          <span class="terminal-title">partners.txt</span>
+        </div>
+        <div class="terminal-body">
+          <div class="partner-highlight">
+            <div class="partner-name">Electronic Frontier Foundation (EFF)</div>
+            <p>The leading nonprofit defending civil liberties in the digital world. EFF champions user privacy, free expression, and innovation through litigation, policy analysis, and technology development.</p>
+            <br>
+            <a href="https://www.eff.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit EFF ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Find Us</h2>
+    </div>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="t-dots">
+          <span class="t-dot dot-r"></span>
+          <span class="t-dot dot-y"></span>
+          <span class="t-dot dot-g"></span>
+        </div>
+        <span class="terminal-title">dc919@rtp:~$ ./connect.sh</span>
+      </div>
+      <div class="terminal-body">
+        <p style="margin-bottom:1.25rem">We meet regularly in the RTP area. Join our Meetup to see the current schedule. The group is private &mdash; there are a few questions to join to filter out folks who think they're signing up for the Las Vegas conference (we're not).</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="https://www.meetup.com/DefCon919/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Meetup.com</a>
+          <a href="https://discord.gg/FCdecbfMMD" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>
+    DEF CON Group 919 &mdash; RTP/RDU, North Carolina<br>
+    <a href="https://defcongroups.org/" target="_blank" rel="noopener noreferrer">defcongroups.org</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://defcon.org/" target="_blank" rel="noopener noreferrer">defcon.org</a>
+    &nbsp;&middot;&nbsp;
+    <a href="code.html">Code of Conduct</a>
+  </p>
+</footer>
+
+<script>
+// ── Matrix rain ──────────────────────────────────────
+const canvas = document.getElementById('matrix-canvas');
+const ctx    = canvas.getContext('2d');
+const CHARS  = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:<>?/\\~`';
+const FS     = 14;
+let drops    = [];
+
+function initCanvas() {
+  canvas.width  = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  const cols = Math.floor(canvas.width / FS);
+  drops = Array.from({ length: cols }, () => Math.random() * -canvas.height / FS | 0);
+}
+initCanvas();
+window.addEventListener('resize', initCanvas);
+
+function rain() {
+  ctx.fillStyle = 'rgba(8,12,8,0.055)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#00ff41';
+  ctx.font = FS + 'px monospace';
+  drops.forEach((y, i) => {
+    ctx.fillText(CHARS[Math.random() * CHARS.length | 0], i * FS, y * FS);
+    if (y * FS > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  });
+}
+setInterval(rain, 50);
+
+// ── Typing animation ─────────────────────────────────
+const lines = [
+  'The DEF CON Group for RTP/RDU, North Carolina.',
+  'A community of hackers, researchers, and curious minds.',
+  'Talking tech, security, and everything in between.',
+];
+const subEl = document.getElementById('hero-sub');
+let pi = 0, ci = 0, del = false;
+
+function type() {
+  const line   = lines[pi];
+  const cursor = '<span class="cursor"></span>';
+  if (!del) {
+    ci++;
+    subEl.innerHTML = line.slice(0, ci) + cursor;
+    if (ci === line.length) { del = true; setTimeout(type, 2600); return; }
+  } else {
+    ci--;
+    subEl.innerHTML = line.slice(0, ci) + cursor;
+    if (ci === 0) { del = false; pi = (pi + 1) % lines.length; }
+  }
+  setTimeout(type, del ? 28 : 58);
+}
+setTimeout(type, 900);
+
+// ── Mobile nav ───────────────────────────────────────
+const toggle   = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
 </html>
-
